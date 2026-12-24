@@ -50,6 +50,12 @@ func TestMigStatefulModule(t *testing.T) {
 		// Verify stateful configuration status using the path from your original code
 		assert.True(mig.Get("status").Get("stateful").Get("hasStatefulConfig").Bool(), fmt.Sprintf("%s should have stateful config", migName))
 
+		// Verify the instance lifecycle policy: the attribute set by the example and the defaults of the omitted ones
+		lifecyclePolicy := mig.Get("instanceLifecyclePolicy")
+		assert.Equal("YES", lifecyclePolicy.Get("forceUpdateOnRepair").String(), "MIG should apply the latest configuration on repair")
+		assert.Equal("REPAIR", lifecyclePolicy.Get("defaultActionOnFailure").String(), "MIG should repair failed VMs by default")
+		assert.Equal("DEFAULT_ACTION", lifecyclePolicy.Get("onFailedHealthCheck").String(), "MIG should use the default action for unhealthy VMs")
+
 		// 2. Verify Instances using the regional MIG list-instances command (Strongly Consistent)
 		// This queries the regional control plane directly for instances belonging to this specific MIG.
 		instances := gcloud.Run(t, fmt.Sprintf("compute instance-groups managed list-instances %s --region %s --project %s", migName, region, projectID))

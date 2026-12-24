@@ -67,6 +67,9 @@ spec:
         hostname:
           name: hostname
           title: Hostname
+        instance_lifecycle_policy:
+          name: instance_lifecycle_policy
+          title: Instance Lifecycle Policy
         instance_template_initial_version:
           name: instance_template_initial_version
           title: Instance Template Initial Version

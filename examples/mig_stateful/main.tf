@@ -74,4 +74,8 @@ module "mig" {
     type                           = "OPPORTUNISTIC"
     most_disruptive_allowed_action = "REFRESH"
   }]
+
+  instance_lifecycle_policy = {
+    force_update_on_repair = "YES"
+  }
 }

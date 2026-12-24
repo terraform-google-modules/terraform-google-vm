@@ -131,6 +131,16 @@ variable "update_policy" {
   default = []
 }
 
+variable "instance_lifecycle_policy" {
+  description = "The instance lifecycle policy: what the MIG does with a failed or unhealthy VM, and whether a repair applies the latest configuration of the group. If null, the policy is not managed. If set, omitted attributes use the provider defaults: REPAIR, NO and DEFAULT_ACTION. https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/compute_region_instance_group_manager#nested_instance_lifecycle_policy"
+  type = object({
+    default_action_on_failure = optional(string)
+    force_update_on_repair    = optional(string)
+    on_failed_health_check    = optional(string)
+  })
+  default = null
+}
+
 ##############
 # Healthcheck
 ##############

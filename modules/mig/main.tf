@@ -105,6 +105,15 @@ resource "google_compute_region_instance_group_manager" "mig" {
     }
   }
 
+  dynamic "instance_lifecycle_policy" {
+    for_each = var.instance_lifecycle_policy != null ? [var.instance_lifecycle_policy] : []
+    content {
+      default_action_on_failure = instance_lifecycle_policy.value.default_action_on_failure
+      force_update_on_repair    = instance_lifecycle_policy.value.force_update_on_repair
+      on_failed_health_check    = instance_lifecycle_policy.value.on_failed_health_check
+    }
+  }
+
   all_instances_config {
     labels = var.labels
   }
